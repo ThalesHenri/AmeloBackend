@@ -7,6 +7,8 @@ import os
 import getpass
 import sys
 import tempfile
+from io import BytesIO
+from PIL import Image
 
 # ==========================================
 # Configurações Iniciais
@@ -176,10 +178,12 @@ def enviar_anexo():
     if not demanda:
         demanda = input("⚠️ Nenhuma demanda na memória. Digite o ID da Demanda: ")
 
-    with tempfile.NamedTemporaryFile(mode='w+b', suffix='.txt') as arquivo_aberto:
-        arquivo_aberto.write(b'Arquivo gerado pelo CLI para testar upload multipart.')
+    conteudo = BytesIO()
+    Image.new('RGB', (12, 12), color='teal').save(conteudo, format='PNG')
+    with tempfile.NamedTemporaryFile(mode='w+b', suffix='.png') as arquivo_aberto:
+        arquivo_aberto.write(conteudo.getvalue())
         arquivo_aberto.seek(0)
-        files = {'arquivo': ('foto_cli.txt', arquivo_aberto, 'text/plain')}
+        files = {'arquivo': ('foto_cli.png', arquivo_aberto, 'image/png')}
         data = {'demanda': int(demanda)}
         res = session.post(
             f"{BASE_URL}anexos/", data=data, files=files, timeout=30

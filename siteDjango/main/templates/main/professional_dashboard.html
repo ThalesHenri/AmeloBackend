@@ -1,0 +1,38 @@
+{% extends 'main/professional_base.html' %}
+{% block title %}Minhas demandas{% endblock %}
+{% block content %}
+  <section class="page-heading">
+    <p class="eyebrow">Olá, {{ profissional.nome }}</p>
+    <h1>Minhas demandas</h1>
+    <p class="muted">Acompanhe as demandas em que você foi escalado.</p>
+  </section>
+
+  {% if demandas %}
+    <div class="demand-list">
+      {% for demanda in demandas %}
+        <a class="demand-card" href="{% url 'portal-profissional-demanda' demanda.id %}">
+          <div class="card-heading">
+            <h2>{{ demanda.titulo }}</h2>
+            <span class="status status-{{ demanda.status|lower }}">{{ demanda.get_status_display }}</span>
+          </div>
+          <p>{{ demanda.condominio.nome }}</p>
+          <p class="muted">{{ demanda.descricao|truncatechars:180 }}</p>
+          <div class="card-meta">
+            <span>{{ demanda.get_urgencia_display }}</span>
+            <span>Aberta {{ demanda.dataAbertura|date:"d/m/Y" }}</span>
+            {% if demanda.participacaoConfirmadaEm %}
+              <span class="confirmed">Participação confirmada</span>
+            {% else %}
+              <span class="pending">Confirmação pendente</span>
+            {% endif %}
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <section class="empty-state">
+      <h2>Nenhuma demanda escalada</h2>
+      <p class="muted">Quando uma demanda for atribuída a você, ela aparecerá aqui.</p>
+    </section>
+  {% endif %}
+{% endblock %}

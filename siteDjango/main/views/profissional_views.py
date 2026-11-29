@@ -14,7 +14,7 @@ class ProfissionalViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         return Profissional.objects.filter(
             usuario_id=gestor_id_do_usuario(self.request.user)
-        )
+        ).select_related('conta')
 
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)

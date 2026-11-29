@@ -163,11 +163,14 @@ class SupervisorAndProfessionalPermissionTests(APITestCase):
             'nome': 'Profissional A',
             'especialidade': 'Elétrica',
             'telefone': '11999990000',
+            'username': 'profissional-a',
         }, format='json')
 
         self.assertEqual(response.status_code, 201, response.data)
         professional = Profissional.objects.get(pk=response.data['id'])
         self.assertEqual(professional.usuario, self.manager)
+        self.assertEqual(professional.conta.role, 'PROFISSIONAL')
+        self.assertTrue(professional.conta.check_password('123456'))
 
         demand = Demanda.objects.create(
             condominio=self.assigned_condo,

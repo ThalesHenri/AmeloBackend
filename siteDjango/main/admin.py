@@ -3,7 +3,18 @@ from .models import *
 # Register your models here.
 
 admin.site.register(Condominio)
-admin.site.register(Demanda)
+@admin.register(Demanda)
+class DemandaAdmin(admin.ModelAdmin):
+    list_display = (
+        'titulo',
+        'condominio',
+        'status',
+        'profissionalAcionado',
+        'participacaoConfirmadaEm',
+    )
+    list_filter = ('status', 'urgencia')
+
+
 admin.site.register(HistoricoAtualizacao)
 admin.site.register(Profissional)
 admin.site.register(Supervisor)

@@ -18,7 +18,8 @@ class DemandaSerializer(serializers.ModelSerializer):
         model = Demanda
         fields = [
             'id', 'titulo', 'descricao', 'urgencia', 'status',
-            'dataAbertura', 'dataConclusao', 'previsaoConclusao', 'observacoes',
+            'dataAbertura', 'dataConclusao', 'participacaoConfirmadaEm',
+            'previsaoConclusao', 'observacoes',
             'condominio', 'profissionalAcionado', 'criadoPor',
             'anexos', 'historicos'
         ]

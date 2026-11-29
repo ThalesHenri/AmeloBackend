@@ -11,5 +11,9 @@ class Anexo(models.Model):
     def __str__(self):
         return f"Anexo para {self.demanda.titulo if self.demanda else 'Histórico'} - {self.arquivo.name}"
 
+    @property
+    def is_foto(self):
+        return self.arquivo.name.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))
+
 
 #ToDo - PRECISO ALTERAR TODOS OS CAMPOS PARA CAMEL CASE, POIS O FLUTTER NÃO ACEITA CAMPO COM UNDERLINE

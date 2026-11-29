@@ -5,6 +5,7 @@ class Usuario(AbstractUser):
     ROLE_CHOICES = [
         ('GESTOR', 'Gestor'),
         ('SUPERVISOR', 'Supervisor'),
+        ('PROFISSIONAL', 'Profissional'),
     ]
     
     role = models.CharField(
@@ -21,6 +22,8 @@ class Usuario(AbstractUser):
             return 'Gestor'
         elif self.role == 'SUPERVISOR':
             return 'Supervisor'
+        elif self.role == 'PROFISSIONAL':
+            return 'Profissional'
         return 'Desconecido'
     
     def __str__(self):

@@ -19,6 +19,15 @@ from django.urls import path,include
 from django.conf import settings
 from django.conf.urls.static import static
 from main.views import AuthMeView, RedefinirSenhaView
+from main.views import (
+    alterar_senha,
+    anexo_imagem,
+    confirmar_participacao,
+    detalhes,
+    entrar,
+    inicio,
+    sair,
+)
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView
@@ -26,6 +35,25 @@ from rest_framework_simplejwt.views import (
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('profissional/entrar/', entrar, name='portal-profissional-login'),
+    path('profissional/sair/', sair, name='portal-profissional-logout'),
+    path('profissional/', inicio, name='portal-profissional-inicio'),
+    path('profissional/senha/', alterar_senha, name='portal-profissional-senha'),
+    path(
+        'profissional/demandas/<int:demanda_id>/',
+        detalhes,
+        name='portal-profissional-demanda',
+    ),
+    path(
+        'profissional/demandas/<int:demanda_id>/confirmar/',
+        confirmar_participacao,
+        name='portal-profissional-confirmar',
+    ),
+    path(
+        'profissional/anexos/<int:anexo_id>/',
+        anexo_imagem,
+        name='portal-profissional-anexo',
+    ),
     
     #Rotas de autenticação
     path('api/v1/auth/token/',TokenObtainPairView.as_view(),name='token_obtain_pair'),

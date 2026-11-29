@@ -1,0 +1,51 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>{% block title %}Portal do profissional{% endblock %} | Amelo</title>
+  <link rel="stylesheet" href="{% static 'main/professional_portal.css' %}">
+  <script defer src="{% static 'main/professional_portal.js' %}"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'portal-profissional-inicio' %}">
+      <img src="{% static 'main/images/amelo_logo_transparent.png' %}" alt="Amelo">
+      <span>Portal do profissional</span>
+    </a>
+    <div class="topbar-actions">
+      <button class="button button-quiet" type="button" data-theme-toggle aria-label="Alternar tema">
+        Alternar tema
+      </button>
+      {% if user.is_authenticated %}
+        <span class="user-name">{{ profissional.nome }}</span>
+        <form method="post" action="{% url 'portal-profissional-logout' %}">
+          {% csrf_token %}
+          <button class="button button-quiet" type="submit">Sair</button>
+        </form>
+      {% endif %}
+    </div>
+  </header>
+
+  <main class="page">
+    {% if user.is_authenticated and user.role == 'PROFISSIONAL' and not user.senha_redefinida %}
+      <aside class="notice" role="status">
+        <div>
+          <strong>Altere sua senha inicial</strong>
+          <p>Por segurança, recomendamos trocar a senha temporária da sua conta.</p>
+        </div>
+        <a class="button button-primary" href="{% url 'portal-profissional-senha' %}">Trocar senha</a>
+      </aside>
+    {% endif %}
+
+    {% for message in messages %}
+      <div class="flash flash-{{ message.tags }}" role="status">{{ message }}</div>
+    {% endfor %}
+
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">Amelo · Gestão de demandas</footer>
+</body>
+</html>
