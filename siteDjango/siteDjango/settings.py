@@ -25,12 +25,15 @@ SECRET_KEY = 'django-insecure-#8+4+4+*tc=j^831o4$2mkw4a==q5(n$wg5&h@u2k4_0di@u6i
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
+<<<<<<< Updated upstream
 
 ALLOWED_HOSTS = ["amelo-api.com.br","192.168.0.217","localhost"]
 LOGIN_URL = '/profissional/entrar/'
 
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SECURE = not DEBUG
+=======
+>>>>>>> Stashed changes
 
 
 
