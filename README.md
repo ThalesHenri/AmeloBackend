@@ -156,6 +156,25 @@ JSON
 }
 ```
 
+## Portal do Profissional
+
+O portal web Django fica no mesmo domínio da API:
+
+- `/profissional/entrar/` - login do profissional com o username definido pelo gestor ou supervisor.
+- `/profissional/` - lista somente as demandas escaladas para o profissional autenticado.
+- A página de detalhes permite acompanhar especificações, status, fotos e confirmar participação. A confirmação registra data e hora, sem alterar o status.
+- A senha inicial é `123456`. O portal mostra um aviso recorrente até a senha ser alterada e oferece a alteração como opção.
+
+Cadastros profissionais existentes permanecem sem acesso até que um gestor ou supervisor informe um username em **Gerenciar Profissionais → Habilitar acesso ao portal**. Essa ação vincula a nova conta ao cadastro existente sem recriar o profissional nem suas demandas.
+
+O portal usa sessão Django. Em produção, sirva a aplicação exclusivamente por HTTPS, execute `collectstatic` para publicar a logo e os arquivos do portal, e configure o servidor para encaminhar as rotas `/profissional/`, `/static/` e os uploads de `/media/` de forma compatível com Passenger.
+
+As fotos aceitas são JPG/JPEG, PNG e WEBP, com até 100 MB por arquivo e cinco fotos por demanda. O limite de requisição também precisa ser permitido pelo Passenger, Apache e pelo espaço disponível no armazenamento.
+
+### Migrações e preservação dos dados
+
+Antes de qualquer atualização de produção, identifique o arquivo SQLite realmente utilizado pelo Passenger e faça backup verificável tanto do banco quanto de `media/`. Teste a restauração em uma cópia separada. A migração `0005` adiciona campos opcionais sem preencher ou apagar os vínculos atuais; não execute `flush`, não recrie o banco e não restaure backups sobre produção sem aprovação explícita.
+
 ## 🚀 Notas de Deploy (HostGator M)
 
 O deploy neste ambiente utiliza a estrutura do Application Manager do cPanel (Passenger WSGI).

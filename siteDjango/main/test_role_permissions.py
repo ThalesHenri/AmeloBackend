@@ -140,7 +140,7 @@ class SupervisorAndProfessionalPermissionTests(APITestCase):
             f'/api/v1/supervisores/{self.supervisor.id}/resetar-senha/'
         )
 
-        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.status_code, 204, response.data)
         self.supervisor_user.refresh_from_db()
         self.assertTrue(self.supervisor_user.check_password('123456'))
         self.assertFalse(self.supervisor_user.senha_redefinida)

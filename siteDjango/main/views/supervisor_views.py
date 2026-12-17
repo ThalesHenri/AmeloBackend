@@ -48,7 +48,4 @@ class SupervisorViewSet(viewsets.ModelViewSet):
     def resetar_senha(self, request, pk=None):
         supervisor = self.get_object()
         SupervisorService.resetar_senha_supervisor(request.user, supervisor)
-        return Response(
-            {'detail': 'Senha redefinida para o padrão. O supervisor deverá alterá-la no próximo acesso.'},
-            status=status.HTTP_200_OK,
-        )
+        return Response(status=status.HTTP_204_NO_CONTENT)
