@@ -73,6 +73,18 @@ class SupervisorService:
 
     @staticmethod
     @transaction.atomic
+    def resetar_senha_supervisor(user, supervisor):
+        if supervisor.gestor != user:
+            raise PermissionDenied("Você não tem autorização para gerenciar este supervisor.")
+
+        usuario = supervisor.usuario
+        usuario.set_password(SENHA_PADRAO)
+        usuario.senha_redefinida = False
+        usuario.save(update_fields=['password', 'senha_redefinida'])
+        return supervisor
+
+    @staticmethod
+    @transaction.atomic
     def deletar_supervisor(user, supervisor):
         """Deleta o vínculo do supervisor (o usuário base continua existindo, apenas o perfil cai)."""
         if supervisor.gestor != user:

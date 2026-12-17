@@ -130,6 +130,39 @@ class SupervisorAndProfessionalPermissionTests(APITestCase):
 
         self.assertEqual(response.status_code, 403)
 
+    def test_manager_can_reset_password_of_own_supervisor(self):
+        self.supervisor_user.set_password('senha-antiga')
+        self.supervisor_user.senha_redefinida = True
+        self.supervisor_user.save(update_fields=['password', 'senha_redefinida'])
+        self.client.force_authenticate(self.manager)
+
+        response = self.client.post(
+            f'/api/v1/supervisores/{self.supervisor.id}/resetar-senha/'
+        )
+
+        self.assertEqual(response.status_code, 200, response.data)
+        self.supervisor_user.refresh_from_db()
+        self.assertTrue(self.supervisor_user.check_password('123456'))
+        self.assertFalse(self.supervisor_user.senha_redefinida)
+
+    def test_manager_cannot_reset_password_of_another_managers_supervisor(self):
+        foreign_user = User.objects.create_user(
+            username='foreign-supervisor', password='senha-antiga', role='SUPERVISOR'
+        )
+        foreign_supervisor = Supervisor.objects.create(
+            usuario=foreign_user,
+            gestor=self.other_manager,
+        )
+        self.client.force_authenticate(self.manager)
+
+        response = self.client.post(
+            f'/api/v1/supervisores/{foreign_supervisor.id}/resetar-senha/'
+        )
+
+        self.assertEqual(response.status_code, 404)
+        foreign_user.refresh_from_db()
+        self.assertTrue(foreign_user.check_password('senha-antiga'))
+
     def test_supervisor_dashboard_only_counts_demands_of_their_manager(self):
         Demanda.objects.create(
             condominio=self.assigned_condo,

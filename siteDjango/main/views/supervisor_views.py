@@ -1,4 +1,5 @@
-from rest_framework import viewsets, status
+from rest_framework import status, viewsets
+from rest_framework.decorators import action
 from rest_framework.response import Response
 from ..models import Supervisor
 from ..serializers import SupervisorSerializer
@@ -42,3 +43,12 @@ class SupervisorViewSet(viewsets.ModelViewSet):
         supervisor = self.get_object()
         SupervisorService.deletar_supervisor(request.user, supervisor)
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(detail=True, methods=['post'], url_path='resetar-senha')
+    def resetar_senha(self, request, pk=None):
+        supervisor = self.get_object()
+        SupervisorService.resetar_senha_supervisor(request.user, supervisor)
+        return Response(
+            {'detail': 'Senha redefinida para o padrão. O supervisor deverá alterá-la no próximo acesso.'},
+            status=status.HTTP_200_OK,
+        )
